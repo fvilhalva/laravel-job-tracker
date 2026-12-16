@@ -4,14 +4,23 @@ on:
   push:
     branches:
       - main
+      - develop
   pull_request:
 
 permissions:
   contents: read
 
+# Cancela execuções antigas da mesma branch/PR quando chega um push novo.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  # O nome deste job ("ci") é o que o ruleset da main exige como status check.
+  # Se renomear aqui, atualize o ruleset também.
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
@@ -30,6 +39,7 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
+          cache: npm
 
       - name: Setup Application
         run: composer setup
