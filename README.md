@@ -56,40 +56,40 @@ flowchart LR
     UC5 -. extend .-> UC4
 ```
 
-| ID | Caso de uso | Descrição |
-|----|-------------|-----------|
-| UC01 | Criar candidatura | O usuário informa empresa, cargo, status, data, link e anotações. |
-| UC02 | Listar candidaturas | Mostra apenas as candidaturas do próprio usuário, paginadas. |
-| UC03 | Filtrar por status | Restringe a listagem a um status (enviado, entrevista, oferta, recusado). |
-| UC04 | Editar candidatura | Altera os dados de uma candidatura própria (inclusive mudar o status). |
-| UC05 | Excluir candidatura | Remove uma candidatura própria. |
+| ID   | Caso de uso         | Descrição                                                                 |
+| ---- | ------------------- | ------------------------------------------------------------------------- |
+| UC01 | Criar candidatura   | O usuário informa empresa, cargo, status, data, link e anotações.         |
+| UC02 | Listar candidaturas | Mostra apenas as candidaturas do próprio usuário, paginadas.              |
+| UC03 | Filtrar por status  | Restringe a listagem a um status (enviado, entrevista, oferta, recusado). |
+| UC04 | Editar candidatura  | Altera os dados de uma candidatura própria (inclusive mudar o status).    |
+| UC05 | Excluir candidatura | Remove uma candidatura própria.                                           |
 
 ## Requisitos funcionais
 
-| ID | Requisito |
-|----|-----------|
-| RF01 | O sistema deve permitir cadastro, login e logout de usuários. |
+| ID   | Requisito                                                                                                             |
+| ---- | --------------------------------------------------------------------------------------------------------------------- |
+| RF01 | O sistema deve permitir cadastro, login e logout de usuários.                                                         |
 | RF02 | O usuário deve poder criar uma candidatura com: empresa, cargo, status, data, link (opcional) e anotações (opcional). |
-| RF03 | O status deve ser um de: `sent`, `interview`, `offer`, `rejected`. |
-| RF04 | O usuário deve ver apenas as próprias candidaturas. |
-| RF05 | A listagem deve ser paginada (10 por página). |
-| RF06 | A listagem deve poder ser filtrada por status e manter o filtro ao trocar de página. |
-| RF07 | O usuário deve poder editar e excluir suas candidaturas. |
-| RF08 | Acessar a candidatura de outro usuário deve resultar em erro 403/404. |
-| RF09 | Dados inválidos devem exibir mensagens de erro junto ao campo. |
+| RF03 | O status deve ser um de: `sent`, `interview`, `offer`, `rejected`.                                                    |
+| RF04 | O usuário deve ver apenas as próprias candidaturas.                                                                   |
+| RF05 | A listagem deve ser paginada (10 por página).                                                                         |
+| RF06 | A listagem deve poder ser filtrada por status e manter o filtro ao trocar de página.                                  |
+| RF07 | O usuário deve poder editar e excluir suas candidaturas.                                                              |
+| RF08 | Acessar a candidatura de outro usuário deve resultar em erro 403/404.                                                 |
+| RF09 | Dados inválidos devem exibir mensagens de erro junto ao campo.                                                        |
 
 ## Requisitos não funcionais
 
-| ID | Categoria | Requisito |
-|----|-----------|-----------|
-| RNF01 | Segurança | A autorização deve ser feita por Policy, nunca confiando em `user_id` vindo do request. |
-| RNF02 | Segurança | Proteção contra mass assignment (`$fillable`/`#[Fillable]` explícito). |
-| RNF03 | Segurança | Senhas com hash e proteção CSRF (padrão do Laravel). |
-| RNF04 | Desempenho | Listagem paginada e sem consultas N+1. |
-| RNF05 | Qualidade | Fluxos principais cobertos por testes Pest (RF02 a RF08). |
-| RNF06 | Qualidade | Código passa em Pint e PHPStan. |
-| RNF07 | Portabilidade | Rodar em SQLite e permitir troca para PostgreSQL só por configuração. |
-| RNF08 | Usabilidade | Interface responsiva e com suporte a tema claro/escuro (já vem no starter kit). |
+| ID    | Categoria     | Requisito                                                                               |
+| ----- | ------------- | --------------------------------------------------------------------------------------- |
+| RNF01 | Segurança     | A autorização deve ser feita por Policy, nunca confiando em `user_id` vindo do request. |
+| RNF02 | Segurança     | Proteção contra mass assignment (`$fillable`/`#[Fillable]` explícito).                  |
+| RNF03 | Segurança     | Senhas com hash e proteção CSRF (padrão do Laravel).                                    |
+| RNF04 | Desempenho    | Listagem paginada e sem consultas N+1.                                                  |
+| RNF05 | Qualidade     | Fluxos principais cobertos por testes Pest (RF02 a RF08).                               |
+| RNF06 | Qualidade     | Código passa em Pint e PHPStan.                                                         |
+| RNF07 | Portabilidade | Rodar em SQLite e permitir troca para PostgreSQL só por configuração.                   |
+| RNF08 | Usabilidade   | Interface responsiva e com suporte a tema claro/escuro (já vem no starter kit).         |
 
 ---
 
